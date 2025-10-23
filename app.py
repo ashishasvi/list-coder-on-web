@@ -21,13 +21,14 @@ def upload_files():
     row_file = request.files['csvfile']       # This is the Row CSV
     lufthansa_file = request.files['excelfile']  # This is the Lufthansa XLSX
     condition_codes=request.form.get("text_values")
+    multiply_value=request.form.get("multiply_values")
 
     if not row_file or not lufthansa_file:
         flash("Please upload both a CSV (Row File) and an Excel (Lufthansa File).")
         return redirect(url_for('index'))
 
     # Process the two files in memory (mimicking your VBA pipeline)
-    final_excel = process_files(row_file, lufthansa_file,condition_codes)
+    final_excel = process_files(row_file, lufthansa_file,condition_codes,multiply_value)
 
     # Return the processed Excel as a download
     return send_file(

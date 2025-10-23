@@ -9,7 +9,7 @@ pn_dict = {}
 #templufty=r"F:\CAMERON\temp\LIST TEMPS AFTER 17.10.2024\10.03.2025\2\Book1.xlsx"
 
 
-def process_files(row_stream, lufthansa_stream,coder_value):
+def process_files(row_stream, lufthansa_stream,coder_value,multiply_value):
     """
     This function replicates the overall flow of your 'route()' VBA sub:
       1. Read the row_file (CSV) and lufthansa_file (Excel) into DataFrames.
@@ -25,6 +25,7 @@ def process_files(row_stream, lufthansa_stream,coder_value):
     # -----------------------
     # row_file is a CSV
     print(coder_value)
+    print(multiply_value)
     df_row = pd.read_csv(row_stream)
 
     # lufthansa_file is an Excel
@@ -87,7 +88,8 @@ def process_files(row_stream, lufthansa_stream,coder_value):
     # Filter rows where the first column of original_list_df is NOT in matched_df's column 6
     unmatched_df = original_list_df[~original_list_df.iloc[:, 0].isin(matched_df.iloc[:, 5])].copy()
 
-
+    ####increase ssp
+    matched_df['SSP']=matched_df["SSP"].astype(float) * float(multiply_value)
 
 
     # (Your code also does compare_and_paste_check, copying unmatched from Lufthansa side, etc.)
