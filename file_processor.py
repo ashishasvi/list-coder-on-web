@@ -90,6 +90,7 @@ def process_files(row_stream, lufthansa_stream,coder_value,multiply_value):
 
     ####increase ssp
     matched_df['SSP']=matched_df["SSP"].astype(float) * float(multiply_value)
+    matched_df['Ext SSP']=matched_df["Ext SSP"].astype(float) * float(multiply_value)
 
 
     # (Your code also does compare_and_paste_check, copying unmatched from Lufthansa side, etc.)
